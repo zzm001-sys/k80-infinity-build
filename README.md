@@ -1,5 +1,5 @@
 # Redmi K80 (zorn) — 自维护 Infinity-X 17 + BakaSU/SUSFS 内核
-⚠️ 禁止商业使用
+⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
 > 个人自用项目，非官方发布。包含我为了让这台 **Redmi K80（zorn / SM8650 / 国行 24117RK2CC）** 长期可用而做的
 > ROM 设备树改动、内核补丁、构建与刷机脚本，以及踩坑记录。
 > 哈哈，这是我第一次在 GitHub 上公开自己的项目。作为一名来自中国的普通高中生，能把自己折腾了这么久的东西分享出来，我真的很兴奋。欢迎大家多多指教！我也没想着怎么样，每一条issue我有时间和精力我会认真看的。（不要嫌我回复太慢哈）
@@ -18,7 +18,7 @@
 
 成品都在 [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases)：
 
-- **完整 ROM**：`zorn-4.2-28.11.2026.zip.part-00` + `part-01`（3.4G 分卷，合并：`cat part-* > rom.zip`，sha256 `780b3368…`）
+- **完整 ROM**：`zorn-4.2-28.11.2026.zip.part-00` + `part-01`（3.4G 分卷，合并：`cat zorn-4.2-28.11.2026.zip.part-* > rom.zip`，sha256 `780b3368…`）
 - **内核 boot**：`boot_zorn_6.1.176_bakasu35307_susfs240.img`（BakaSU 35307 + SUSFS 2.4.0）与回滚镜像
 - **自编 Shizuku**：`shizuku-v13.6.0-patched-arm64.apk`
 
@@ -84,8 +84,7 @@ prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
 
 本项目各部分许可是分开的（见 [LICENSE](LICENSE)）：
 
-⚠️ 禁止商业使用
-
+⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
 | 内容 | 许可 |
 |---|---|
 | `docs/`、`scripts/`、自己编写的设备树改动 | **PolyForm Noncommercial 1.0.0**（禁止商业使用） |
