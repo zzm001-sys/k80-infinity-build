@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.zorn.rc",
+    src: "etc/init.zorn.rc",
+    sub_dir: "init",
+    vendor: true,
+}

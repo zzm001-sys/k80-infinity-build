@@ -1,0 +1,74 @@
+# Redmi K80 (zorn) — 自维护 Infinity-X 17 + BakaSU/SUSFS 内核
+
+> 个人自用项目，非官方发布。包含我为了让这台 **Redmi K80（zorn / SM8650 / 国行 24117RK2CC）** 长期可用而做的
+> ROM 设备树改动、内核补丁、构建与刷机脚本，以及踩坑记录。
+
+## 当前状态（2026-12）
+
+| 项 | 值 |
+|---|---|
+| ROM | 自编 Project Infinity-X 4.2（Android 17 / SDK 37），AOSP testkey 签名，A/B OTA |
+| 内核 | 6.1.176 + 内置 BakaSU（KernelSU 分支）`dca70aef` / driver **35307** / Built-in |
+| SUSFS | v2.4.0，10 项 feature 全开（sus_path 隐藏 `/data/adb`、uname 伪装、AVC 日志欺骗等） |
+| 已修复 | 熄屏唤不亮、无声、SystemUI 卡启动、QS Internet 磁贴、micharge HAL 自启、国内"无互联网"误判、Dolby Atmos UI |
+| 已知限制 | Play Integrity 只过 BASIC；支付宝刷脸不可用；快充约 25W（详见 `docs/limits.md`） |
+
+## 目录结构
+
+```
+device-tree/zorn/            # device/xiaomi/zorn 完整工作树（含国行标识、micharge/kdump sepolicy、Dolby 预编译位）
+kernel/configs/              # zorn_GKI.config（SUSFS/KSU 等开关）
+kernel/patches/              # 相对内核树 HEAD 的完整 diff（SUSFS、KSU、充电枚举、qcom_scm 调试、pstore klog 等）
+scripts/                     # check-bakasu.sh / patch-updater-url.py
+docs/                        # 构建、已修问题、已知限制
+```
+
+## 快速开始
+
+### 1. 同步源码（约 100G+）
+
+```bash
+repo init -u https://github.com/ProjectInfinity-X/manifest -b 17 --git-lfs
+repo sync -j8 --force-sync --no-clone-bundle
+# 把本仓库 device-tree/zorn 覆盖到 device/xiaomi/zorn，
+# vendor blobs 用你从官方固件提取的（本仓库不提供 blob，见 docs/build.md）
+```
+
+### 2. 构建 ROM
+
+```bash
+export SOONG_NINJA=ninja
+source build/envsetup.sh
+lunch infinity_zorn-user
+mka bacon -j16        # 约 45-60 分钟（IO 瓶颈）
+```
+
+### 3. 构建内核（不要用 mka）
+
+```bash
+# 应用内核补丁（在内核树根）
+git apply /path/to/kernel/patches/0001-k80-kernel-changes.patch
+
+# 编译 boot.img（工具链/参数由 ninja 注入）
+prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
+  -j16 out/target/product/zorn/boot.img
+```
+
+> 拉了新的 BakaSU 提交后，必须 `rm -rf out/target/product/zorn/obj/KERNEL_OBJ/drivers/kernelsu`
+> 才会更新驱动版本号（版本号是编译期宏）。
+
+### 4. 刷入与回滚
+
+见 `docs/build.md` 末节。要点：只刷 boot / dtbo / vendor_boot / super 等分区，
+**绝对不要刷 bootloader 分区**（abl/xbl/tz/uefi…），并用 `dd` 先备份当前 boot。
+
+## 免责声明
+
+- 刷机有风险，变砖/丢数据/失去 BL 解锁状态请自行承担；
+- 本项目**不包含**任何厂商闭源 blob（vendor/odm 等），请自行从官方固件提取；
+- Dolby 相关库来自 crdroid `android_hardware_dolby`（GPL/相应许可），仅作个人使用；
+- 设备指纹伪装/检测对抗相关内容仅为记录，请遵守各应用服务条款。
+
+## 致谢
+
+susfs4ksu（simonpunk）、BakaSU、LineageOS/zorn-trees、crdroid android_hardware_dolby、Shizuku。

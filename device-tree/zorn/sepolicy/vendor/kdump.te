@@ -1,0 +1,15 @@
+# kdump: early kernel log dumper to /metadata
+type kdump, domain;
+type kdump_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(kdump)
+
+allow kdump shell_exec:file rx_file_perms;
+allow kdump toolbox_exec:file rx_file_perms;
+allow kdump vendor_file:file r_file_perms;
+allow kdump metadata_file:dir create_dir_perms;
+allow kdump metadata_file:file create_file_perms;
+allow kdump kmsg_device:chr_file rw_file_perms;
+allow kdump proc:dir r_dir_perms;
+allow kdump rootfs:dir r_dir_perms;
+allow kdump kernel:system syslog_read;

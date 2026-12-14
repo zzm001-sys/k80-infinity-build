@@ -1,0 +1,10 @@
+# Audio
+/dev/socket/audio_holder_socket_0 u:object_r:audio_socket:s0
+/dev/socket/audio_us_socket_0 u:object_r:audio_socket:s0
+/dev/socket/audio_us_socket_1 u:object_r:audio_socket:s0
+
+# Fingerprint
+/dev/xiaomi-fp u:object_r:vendor_fingerprint_device:s0
+/mnt/vendor/persist/fingerprint(/.*)? u:object_r:vendor_fingerprint_data_file:s0
+/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.micharge-service u:object_r:hal_micharge_default_exec:s0
+/(vendor|system/vendor)/bin/kdump\.sh u:object_r:kdump_exec:s0
