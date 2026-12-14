@@ -79,6 +79,19 @@ prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
 - Dolby 相关库来自 crdroid `android_hardware_dolby`（GPL/相应许可），仅作个人使用；
 - 设备指纹伪装/检测对抗相关内容仅为记录，请遵守各应用服务条款。
 
+## 许可证
+
+本项目各部分许可是分开的（见 [LICENSE](LICENSE)）：
+
+| 内容 | 许可 |
+|---|---|
+| `docs/`、`scripts/`、自己编写的设备树改动 | **PolyForm Noncommercial 1.0.0**（禁止商业使用） |
+| `kernel/patches/` | **GPL-2.0-only**（Linux 内核衍生物，不能附加"禁止商用"限制，见 [LICENSE-NOTE](kernel/patches/LICENSE-NOTE.md)） |
+| 第三方组件（susfs4ksu、BakaSU/KernelSU、LineageOS 设备树、crdroid Dolby 栈、Shizuku） | 各自上游许可 |
+
+> 说明：PolyForm Noncommercial 允许个人学习、测试、修改与分享，**不允许商业用途**。
+> 内核补丁部分因为是 GPL 衍生作品，GPL-2.0 本身允许商业使用，这一部分无法额外限制。
+
 ## 致谢
 
 susfs4ksu（simonpunk）、BakaSU、LineageOS/zorn-trees、crdroid android_hardware_dolby、Shizuku。
