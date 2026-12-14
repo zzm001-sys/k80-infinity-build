@@ -13,6 +13,16 @@
 | 已修复 | 熄屏唤不亮、无声、SystemUI 卡启动、QS Internet 磁贴、micharge HAL 自启、国内"无互联网"误判、Dolby Atmos UI |
 | 已知限制 | Play Integrity 只过 BASIC；支付宝刷脸不可用；快充约 25W（详见 `docs/limits.md`） |
 
+## 下载（Release）
+
+成品都在 [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases)：
+
+- **完整 ROM**：`zorn-4.2-28.11.2026.zip.part-00` + `part-01`（3.4G 分卷，合并：`cat part-* > rom.zip`，sha256 `780b3368…`）
+- **内核 boot**：`boot_zorn_6.1.176_bakasu35307_susfs240.img`（BakaSU 35307 + SUSFS 2.4.0）与回滚镜像
+- **自编 Shizuku**：`shizuku-v13.6.0-patched-arm64.apk`
+
+刷机前务必读 [docs/limits.md](docs/limits.md)；只刷 boot/dtbo/vendor_boot/super 等分区，**不要刷 bootloader 分区**。
+
 ## 目录结构
 
 ```
