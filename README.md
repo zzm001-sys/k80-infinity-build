@@ -1,5 +1,5 @@
 # Redmi K80 (zorn) — 自维护 Infinity-X 17 + BakaSU/SUSFS 内核
-
+⚠️ 禁止商业使用
 > 个人自用项目，非官方发布。包含我为了让这台 **Redmi K80（zorn / SM8650 / 国行 24117RK2CC）** 长期可用而做的
 > ROM 设备树改动、内核补丁、构建与刷机脚本，以及踩坑记录。
 > 哈哈，这是我第一次在 GitHub 上公开自己的项目。作为一名来自中国的普通高中生，能把自己折腾了这么久的东西分享出来，我真的很兴奋。欢迎大家多多指教！我也没想着怎么样，每一条issue我有时间和精力我会认真看的。（不要嫌我回复太慢哈）
@@ -84,6 +84,8 @@ prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
 
 本项目各部分许可是分开的（见 [LICENSE](LICENSE)）：
 
+⚠️ 禁止商业使用
+
 | 内容 | 许可 |
 |---|---|
 | `docs/`、`scripts/`、自己编写的设备树改动 | **PolyForm Noncommercial 1.0.0**（禁止商业使用） |
@@ -93,6 +95,35 @@ prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
 > 说明：PolyForm Noncommercial 允许个人学习、测试、修改与分享，**不允许商业用途**。
 > 内核补丁部分因为是 GPL 衍生作品，GPL-2.0 本身允许商业使用，这一部分无法额外限制。
 
-## 致谢
+## 致谢（Credits）
 
-susfs4ksu（simonpunk）、BakaSU、LineageOS/zorn-trees、crdroid android_hardware_dolby、Shizuku。
+这个项目在我看来，主要是把很多人的工作拼起来，使其能在 K80 上运行。感谢以下项目与开发者：
+
+### ROM 基础
+- [Project Infinity-X](https://github.com/ProjectInfinity-X) — ROM 本体与构建框架
+- [AOSP](https://source.android.com) — Android 开源项目
+- [LineageOS](https://github.com/LineageOS) — manifest 默认 revision `lineage-24.0`，大量公共组件来自此处
+
+### 设备树与 Vendor
+- [zorn-trees](https://github.com/zorn-trees) — `device/xiaomi/zorn`、`sm8650-common`、`hardware/xiaomi` 与内核三件套
+- [SnowyQuest](https://gitlab.com/SnowyQuest) — `vendor/xiaomi/zorn` 等闭源 blobs 仓库
+
+### 内核与 Root
+- [LineageOS kernel_xiaomi_sm8650](https://github.com/zorn-trees/android_kernel_xiaomi_sm8650) — 6.1.176 内核树
+- [KernelSU](https://github.com/tiann/KernelSU)（tiann）— 内核级 root 方案
+- [BakaSU](https://github.com/Baka-SU/BakaSU) — 实际使用的 KernelSU 分支
+- [susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)（simonpunk）— SUSFS 隐藏方案（v2.4.0）
+
+### 音频 / Dolby
+- [crdroidandroid/android_hardware_dolby](https://github.com/crdroidandroid/android_hardware_dolby) — Dolby 库、`dax-default.xml` 与 DMS 服务
+- LunarisDolby（`org.lunaris.dolby`）— Dolby 控制 UI，来自 A16 时代的 Infinity-X 3.12 ROM
+- *Dolby 相关二进制与商标版权归 Dolby Laboratories，本项目仅作个人设备上的兼容性适配。*
+
+### 工具与应用
+- [Shizuku](https://github.com/RikkaApps/Shizuku)（RikkaApps）— Android 权限管理框架；本项目自编译版本额外合入了上游 [PR #2721](https://github.com/RikkaApps/Shizuku/pull/2721)（修复 Android 17 上的应用枚举问题）
+- [payload_dumper](https://github.com/vm03/payload_dumper) — 从官方 OTA 中提取分区镜像
+- AOSP 的 `mkbootimg` / `avbtool` / `mkdtimg` 等构建工具
+
+### 最后
+感谢所有为 Android 开源社区贡献代码、文档和答疑的人。
+没有你们的工作，就没有这个项目。
