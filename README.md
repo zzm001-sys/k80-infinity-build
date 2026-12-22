@@ -32,6 +32,7 @@ kernel/configs/              # zorn_GKI.config（SUSFS/KSU 等开关）
 kernel/patches/              # 相对内核树 HEAD 的完整 diff（SUSFS、KSU、充电枚举、qcom_scm 调试、pstore klog 等）
 scripts/                     # check-bakasu.sh / patch-updater-url.py
 docs/                        # 构建、已修问题、已知限制
+manifests/                   # 构建时用的 manifest 快照（657f87c）+ zorn.xml（上游已 rebase，靠它复现）
 ```
 
 ## 快速开始
@@ -39,7 +40,9 @@ docs/                        # 构建、已修问题、已知限制
 ### 1. 同步源码（约 100G+）
 
 ```bash
-repo init -u https://github.com/ProjectInfinity-X/manifest -b 17 --git-lfs
+repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
+          -m manifests/default.xml --git-lfs
+cp manifests/local_manifests/zorn.xml .repo/local_manifests/
 repo sync -j8 --force-sync --no-clone-bundle
 # 把本仓库 device-tree/zorn 覆盖到 device/xiaomi/zorn，
 # vendor blobs 用你从官方固件提取的（本仓库不提供 blob，见 docs/build.md）

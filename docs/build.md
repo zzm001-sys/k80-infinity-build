@@ -16,8 +16,11 @@ mkdir -p ~/bin && curl -s https://storage.googleapis.com/git-repo-downloads/repo
 
 ```bash
 mkdir -p ~/k80/a17-src && cd ~/k80/a17-src
-repo init -u https://github.com/ProjectInfinity-X/manifest -b 17 --git-lfs
+repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
+          -m manifests/default.xml --git-lfs
+cp manifests/local_manifests/zorn.xml .repo/local_manifests/
 repo sync -j8 --force-sync --no-clone-bundle --retry-fetches 10
+#（想跟上游最新 4.3 就换回 ProjectInfinity-X/manifest -b 17，但设备树保留本仓库版本）
 ```
 
 > 本网络下 `android.googlesource.com` 常超时，重试即可；国内镜像 TLS 握手失败，别用。
