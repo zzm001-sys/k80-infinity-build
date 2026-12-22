@@ -17,9 +17,10 @@ mkdir -p ~/bin && curl -s https://storage.googleapis.com/git-repo-downloads/repo
 ```bash
 mkdir -p ~/k80/a17-src && cd ~/k80/a17-src
 repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
-          -m manifests/default.xml --git-lfs
-cp manifests/local_manifests/zorn.xml .repo/local_manifests/
+          -m manifests/pinned.xml --git-lfs
 repo sync -j8 --force-sync --no-clone-bundle --retry-fetches 10
+# pinned.xml 把所有 1252 个项目钉在具体 commit，能精确复现这套 4.2
+#（想要 657f87c 那份 manifest 的“活”版本用 manifests/default.xml，branch 项目会随上游走）
 #（想跟上游最新 4.3 就换回 ProjectInfinity-X/manifest -b 17，但设备树保留本仓库版本）
 ```
 

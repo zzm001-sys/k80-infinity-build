@@ -40,10 +40,15 @@ manifests/                   # 构建时用的 manifest 快照（657f87c）+ zor
 ### 1. 同步源码（约 100G+）
 
 ```bash
+# 精确复现（推荐）：所有 1252 个项目都钉在具体 commit
 repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
-          -m manifests/default.xml --git-lfs
-cp manifests/local_manifests/zorn.xml .repo/local_manifests/
+          -m manifests/pinned.xml --git-lfs
 repo sync -j8 --force-sync --no-clone-bundle
+
+# 或：用 default.xml（657f87c 的 manifest 快照，但跟 lineage-24.0 分支的项目会随上游前进）
+# repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
+#           -m manifests/default.xml --git-lfs
+# cp manifests/local_manifests/zorn.xml .repo/local_manifests/
 # 把本仓库 device-tree/zorn 覆盖到 device/xiaomi/zorn，
 # vendor blobs 用你从官方固件提取的（本仓库不提供 blob，见 docs/build.md）
 ```

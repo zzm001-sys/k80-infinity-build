@@ -28,3 +28,15 @@ repo sync -j8 --force-sync --no-clone-bundle --retry-fetches 10
 
 > 想跟上游 4.3 的话，把 `-u` 换回 `https://github.com/ProjectInfinity-X/manifest` `-b 17` 即可，
 > 但设备树（`device-tree/zorn`）要保留本仓库的版本。
+
+## pinned.xml（精确复现用）
+
+`pinned.xml` 是 `repo manifest -r` 的输出：**1252 个项目全部钉到具体 commit SHA**，并且把 `local_manifests/zorn.xml` 的内容也并了进去（zorn-trees / SnowyQuest 的 9 个仓库都在里面）。
+
+```bash
+repo init -u https://github.com/zzm001-sys/k80-infinity-build -b main \
+          -m manifests/pinned.xml --git-lfs
+repo sync -j8 --force-sync --no-clone-bundle
+```
+
+> `default.xml` 只是 manifest 这份文件本身的 657f87c 快照；它里面跟 `lineage-24.0` 分支的项目的 revision 会随时间前进，所以 sync 出来的代码不完全等于 2026-11 那份。要一模一样就用 `pinned.xml`。
