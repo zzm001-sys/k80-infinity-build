@@ -1,0 +1,105 @@
+diff --git a/Android.bp b/Android.bp
+index 5e21e1a..bd3c09a 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -4013,6 +4013,7 @@ cc_prebuilt_library_shared {
+                 "libc",
+                 "libm",
+                 "libdl",
++                "libcodec2_soft_dolby",
+             ],
+         },
+     },
+@@ -4050,6 +4051,7 @@ cc_prebuilt_library_shared {
+                 "libc",
+                 "libm",
+                 "libdl",
++                "libcodec2_soft_dolby",
+             ],
+         },
+     },
+@@ -13252,6 +13254,7 @@ cc_prebuilt_library_shared {
+ 
+ cc_prebuilt_library_shared {
+     name: "libswspatializer_ext",
++    check_elf_files: false,
+     owner: "xiaomi",
+     strip: {
+         none: true,
+@@ -16242,6 +16245,9 @@ cc_prebuilt_library_shared {
+ cc_prebuilt_library_shared {
+     name: "libhwdap",
+     owner: "xiaomi",
++    // 旧的 Xiaomi hardware DAP，crdroid 栈里未使用；它依赖旧 ABI 的 libdapparamstorage 符号，
++    // 与换入的 crdroid 版不一致，关掉 ELF 符号检查（不被加载，仅保留文件）
++    check_elf_files: false,
+     strip: {
+         none: true,
+     },
+@@ -16478,6 +16484,7 @@ cc_prebuilt_library_shared {
+ 
+ cc_prebuilt_library_shared {
+     name: "libswgamedap",
++    check_elf_files: false,
+     owner: "xiaomi",
+     strip: {
+         none: true,
+@@ -16511,6 +16518,7 @@ cc_prebuilt_library_shared {
+ 
+ cc_prebuilt_library_shared {
+     name: "libswspatializer",
++    check_elf_files: false,
+     owner: "xiaomi",
+     strip: {
+         none: true,
+@@ -16546,6 +16554,7 @@ cc_prebuilt_library_shared {
+ 
+ cc_prebuilt_library_shared {
+     name: "libswvqe",
++    check_elf_files: false,
+     owner: "xiaomi",
+     strip: {
+         none: true,
+@@ -27165,6 +27174,7 @@ cc_prebuilt_binary {
+                 "libc",
+                 "libm",
+                 "libdl",
++                "libstagefright_foundation-v33",
+             ],
+         },
+     },
+@@ -30497,3 +30507,34 @@ install_symlink {
+     installed_location: "lib64/libq3dtools_adreno.so",
+     symlink_target: "/vendor/lib64/egl/libq3dtools_adreno.so",
+ }
++
++cc_prebuilt_library_shared {
++    name: "libcodec2_soft_dolby",
++    owner: "xiaomi",
++    strip: {
++        none: true,
++    },
++    target: {
++        android_arm64: {
++            srcs: [
++                "proprietary/vendor/lib64/libcodec2_soft_dolby.so",
++            ],
++            shared_libs: [
++                "libbase",
++                "libcodec2",
++                "libcodec2_vndk",
++                "libutils",
++                "libcutils",
++                "liblog",
++                "libstagefright_foundation-v33",
++                "libc++",
++                "libc",
++                "libm",
++                "libdl",
++            ],
++        },
++    },
++    compile_multilib: "64",
++    prefer: true,
++    soc_specific: true,
++}

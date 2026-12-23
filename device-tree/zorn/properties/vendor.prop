@@ -4,3 +4,6 @@ ro.hardware.camera=xiaomi
 # Fingerprint
 persist.vendor.fingerprint.type=udfps
 persist.vendor.fingerprint.sensor_location=721|2482|105
+
+# Keymint
+remote_provisioning.strongbox.rkp_only=true

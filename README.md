@@ -8,8 +8,8 @@
 
 | 项 | 值 |
 |---|---|
-| ROM | 自编 Project Infinity-X 4.2（Android 17 / SDK 37），AOSP testkey 签名，A/B OTA |
-| 内核 | 6.1.176 + 内置 BakaSU（KernelSU 分支）`dca70aef` / driver **35307** / Built-in |
+| ROM | 自编 Project Infinity-X **4.3**（Android 17 / SDK 37），AOSP testkey 签名，A/B OTA；安全补丁 **2026-12-01** |
+| 内核 | 6.1.176 + 内置 BakaSU（KernelSU 分支）`477ae3f9` / driver **35346** / Built-in |
 | SUSFS | v2.4.0，10 项 feature 全开（sus_path 隐藏 `/data/adb`、uname 伪装、AVC 日志欺骗等） |
 | 已修复 | 熄屏唤不亮、无声、SystemUI 卡启动、QS Internet 磁贴、micharge HAL 自启、国内"无互联网"误判、Dolby Atmos UI |
 | 已知限制 | Play Integrity 只过 BASIC；支付宝刷脸不可用；快充约 25W（详见 `docs/limits.md`） |
