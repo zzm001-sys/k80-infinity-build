@@ -1,5 +1,15 @@
 # Redmi K80 (zorn) — 自维护 Infinity-X 17 + BakaSU/SUSFS 内核
 ⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
+## 💬 交流与讨论 / Discussion
+
+[Telegram](https://t.me/zzm001k80build)
+
+欢迎交流使用体验、反馈问题及提出建议。
+Feel free to share your experience, report bugs,
+and make suggestions.
+
+所有版本更新均通过 GitHub Releases 发布。
+All updates are published via GitHub Releases.
 > 个人自用项目，非官方发布。包含我为了让这台 **Redmi K80（zorn / SM8650 / 国行 24117RK2CC）** 长期可用而做的
 > ROM 设备树改动、内核补丁、构建与刷机脚本，以及踩坑记录。
 > 哈哈，这是我第一次在 GitHub 上公开自己的项目。作为一名来自中国的普通高中生，能把自己折腾了这么久的东西分享出来，我真的很兴奋。欢迎大家多多指教！我也没想着怎么样，每一条issue我有时间和精力我会认真看的。（不要嫌我回复太慢哈）
