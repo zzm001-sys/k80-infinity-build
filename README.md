@@ -16,11 +16,13 @@
 
 ## 下载（Release）
 
-成品都在 [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases)：
+成品都在 [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases)，最新是 **4.3**：
 
-- **完整 ROM**：`zorn-4.2-28.11.2026.zip.part-00` + `part-01`（3.4G 分卷，合并：`cat zorn-4.2-28.11.2026.zip.part-* > rom.zip`，sha256 `780b3368…`）
-- **内核 boot**：`boot_zorn_6.1.176_bakasu35307_susfs240.img`（BakaSU 35307 + SUSFS 2.4.0）与回滚镜像
-- **自编 Shizuku**：`shizuku-v13.6.0-patched-arm64.apk`
+- **最新 4.3**：[release k80-20261224](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261224)
+  - 完整 ROM：`zorn-4.3-23.12.2026.zip.part-00` + `part-01`（3.55G 分卷，合并：`cat zorn-4.3-23.12.2026.zip.part-* > rom.zip`，sha256 `afe74b5d…`）
+  - 内核 boot：`boot_zorn_6.1.176_bakasu35346_susfs240.img`（BakaSU 35346 + SUSFS 2.4.0）
+  - 说明：`README-flash.md` / `RELEASE_NOTES.md` / `SHA256SUMS.txt`
+- **旧版 4.2**：[release k80-20261214](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261214)（含自编 Shizuku APK、回滚 boot）
 
 刷机前务必读 [docs/limits.md](docs/limits.md)；只刷 boot/dtbo/vendor_boot/super 等分区，**不要刷 bootloader 分区**。
 
