@@ -2,9 +2,6 @@
 
 **简体中文** · [English](README.en.md)
 
-> [!WARNING]
-> **暂停刷入 Infinity-X 4.3 完整包（2026-12-27） · Do not flash the 4.3 ROM ZIP.**
-> `k80-20261224` 的 `zorn-4.3-23.12.2026.zip` 中，`product` 分区操作 437（全局 2050）的 XZ 数据损坏，即使 SHA256 一致也会解压失败。请勿重刷此包或为此清空数据，请等待验证后的新包。
 
 ⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
 ## 💬 交流与讨论 / Discussion
