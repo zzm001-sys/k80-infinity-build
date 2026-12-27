@@ -2,10 +2,6 @@
 
 [简体中文](README.md) · **English**
 
-> [!WARNING]
-> **Do not flash the Infinity-X 4.3 ROM ZIP from `k80-20261224` (2026-12-27 notice).**
-> `zorn-4.3-23.12.2026.zip` contains a corrupt XZ stream in `product` (operation 437, global 2050). Decompression fails even when the published SHA-256 matches. Do not retry this ZIP or wipe data to fix this error. Wait for a verified replacement.
-
 [Known limitations (Chinese)](docs/limits.md) · [Telegram](https://t.me/zzm001k80build) · [Report an issue](https://github.com/zzm001-sys/k80-infinity-build/issues)
 
 I maintain this build for my own **Redmi K80 (zorn, SM8650, Chinese model 24117RK2CC)**. This repository contains my device tree changes, kernel patches, build and flashing scripts, and notes on the problems I ran into along the way.
