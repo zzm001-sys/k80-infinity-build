@@ -2,7 +2,11 @@
 
 [简体中文](README.md) · **English**
 
-[Download 4.3](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261224) · [Known limitations (Chinese)](docs/limits.md) · [Telegram](https://t.me/zzm001k80build) · [Report an issue](https://github.com/zzm001-sys/k80-infinity-build/issues)
+> [!WARNING]
+> **Do not flash the Infinity-X 4.3 ROM ZIP from `k80-20261224` (2026-12-27 notice).**
+> `zorn-4.3-23.12.2026.zip` contains a corrupt XZ stream in `product` (operation 437, global 2050). Decompression fails even when the published SHA-256 matches. Do not retry this ZIP or wipe data to fix this error. Wait for a verified replacement.
+
+[Known limitations (Chinese)](docs/limits.md) · [Telegram](https://t.me/zzm001k80build) · [Report an issue](https://github.com/zzm001-sys/k80-infinity-build/issues)
 
 I maintain this build for my own **Redmi K80 (zorn, SM8650, Chinese model 24117RK2CC)**. This repository contains my device tree changes, kernel patches, build and flashing scripts, and notes on the problems I ran into along the way.
 
@@ -24,20 +28,8 @@ I used AI agents, including DeepSeek Harness, for development, debugging, and do
 
 ## Downloads
 
-I publish all updates on GitHub Releases in [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases).
-
-- **4.3 (latest)** · [release k80-20261224](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261224)
-  - Full ROM, split into two parts (about 3.55 GB total). Download both files into the same directory and run the commands below.
-  - Boot image with BakaSU 35346 and SUSFS 2.4.0 — `boot_zorn_6.1.176_bakasu35346_susfs240.img`
-  - Instructions, release notes and checksums — `README-flash.md`, `RELEASE_NOTES.md`, `SHA256SUMS.txt`
+- **4.3 ROM ZIP — do not flash.** See the warning above.
 - **4.2 (previous)** · [release k80-20261214](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261214) includes my Shizuku build and a rollback boot image.
-
-```bash
-cat zorn-4.3-23.12.2026.zip.part-00 zorn-4.3-23.12.2026.zip.part-01 > rom.zip
-sha256sum rom.zip
-```
-
-The SHA-256 of the **merged 4.3 ZIP** should be `afe74b5dfe9c9e07d1f6f83239ddb6674dcc3b6dc6e5ad89645b565a4d2deae6`. Stop if it differs.
 
 > **Before flashing**, read [docs/limits.md](docs/limits.md) and the release's `README-flash.md` (in Chinese). **Never flash bootloader partitions** such as `abl`, `xbl`, `tz` or `uefi`. Doing so may relock the bootloader.
 
