@@ -61,6 +61,7 @@ $(call inherit-product, device/xiaomi/sm8650-common/common.mk)
 
 # Vibrator
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vibrator/primitive_effect_0.bin:$(TARGET_COPY_OUT_VENDOR)/etc/vibrator/primitive_effect_0.bin \
     vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 $(call soong_config_set,qti_vibrator,effect_lib,libqtivibratoreffect.xiaomi)
