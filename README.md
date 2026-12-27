@@ -2,6 +2,10 @@
 
 **简体中文** · [English](README.en.md)
 
+> [!WARNING]
+> **暂停刷入 Infinity-X 4.3 完整包（2026-12-27） · Do not flash the 4.3 ROM ZIP.**
+> `k80-20261224` 的 `zorn-4.3-23.12.2026.zip` 中，`product` 分区操作 437（全局 2050）的 XZ 数据损坏，即使 SHA256 一致也会解压失败。请勿重刷此包或为此清空数据，请等待验证后的新包。
+
 ⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
 ## 💬 交流与讨论 / Discussion
 
@@ -29,12 +33,7 @@ All updates are published via GitHub Releases.
 
 ## 下载（Release）
 
-成品都在 [k80-infinity-release](https://github.com/zzm001-sys/k80-infinity-release/releases)，最新是 **4.3**：
-
-- **最新 4.3**：[release k80-20261224](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261224)
-  - 完整 ROM：`zorn-4.3-23.12.2026.zip.part-00` + `part-01`（3.55G 分卷，合并：`cat zorn-4.3-23.12.2026.zip.part-* > rom.zip`，sha256 `afe74b5d…`）
-  - 内核 boot：`boot_zorn_6.1.176_bakasu35346_susfs240.img`（BakaSU 35346 + SUSFS 2.4.0）
-  - 说明：`README-flash.md` / `RELEASE_NOTES.md` / `SHA256SUMS.txt`
+- **4.3 完整包已暂停刷入**（见顶部警告）
 - **旧版 4.2**：[release k80-20261214](https://github.com/zzm001-sys/k80-infinity-release/releases/tag/k80-20261214)（含自编 Shizuku APK、回滚 boot）
 
 刷机前务必读 [docs/limits.md](docs/limits.md)；只刷 boot/dtbo/vendor_boot/super 等分区，**不要刷 bootloader 分区**。
