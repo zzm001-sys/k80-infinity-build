@@ -1,4 +1,7 @@
 # Redmi K80 (zorn) — 自维护 Infinity-X 17 + BakaSU/SUSFS 内核
+
+**简体中文** · [English](README.en.md)
+
 ⚠️ 本项目中采用 PolyForm Noncommercial 许可的原创部分禁止商业使用，其余部分遵循各自的上游许可证。
 ## 💬 交流与讨论 / Discussion
 
