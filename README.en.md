@@ -143,3 +143,6 @@ Dolby Laboratories owns the Dolby binaries and trademarks. My changes are for co
 - AOSP build tools including `mkbootimg`, `avbtool` and `mkdtimg`
 
 Thanks to everyone who contributes code, writes documentation or answers questions in the Android community. This project wouldn't exist without you.
+
+### Device testing and feedback
+- **JM Shamma** — Special thanks for testing Infinity-X 4.3 on real hardware, repeating installation attempts, and reporting the reboot-to-recovery issue.
