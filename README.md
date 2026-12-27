@@ -145,6 +145,9 @@ prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-infinity_zorn.ninja \
 - [payload_dumper](https://github.com/vm03/payload_dumper) — 从官方 OTA 中提取分区镜像
 - AOSP 的 `mkbootimg` / `avbtool` / `mkdtimg` 等构建工具
 
+### 真机测试与问题反馈
+- **JM Shamma** — 感谢参与 Infinity-X 4.3 真机刷机测试，多次复测并反馈刷入后重启返回 Recovery 的问题。
+
 ### 最后
 感谢所有为 Android 开源社区贡献代码、文档和答疑的人。
 没有你们的工作，就没有这个项目。
